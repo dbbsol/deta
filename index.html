@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deta | Gestão inteligente de marketing</title>
+<meta name="description" content="Marketing como serviço integrado a software: estratégia, conteúdo, IA, automação e dados em um só ciclo.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#030208;--navy:#14104a;--blue:#0c35dd;--blue2:#4a6bff;--lilac:#b77cf7;--pink:#ffd9f4;--cream:#fff2e2;--text:#c9c6e0;--line:rgba(190,175,255,.2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.w{max-width:1140px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.08;letter-spacing:-.035em;background:linear-gradient(100deg,var(--cream),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:700;max-width:760px;margin-bottom:18px}
+h3{font-size:1.3rem;margin-bottom:10px}
+section{padding:96px 0}
+.dark{background:linear-gradient(115deg,var(--bg) 40%,var(--navy))}
+header{position:sticky;top:0;z-index:9;background:rgba(3,2,8,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .w{display:flex;justify-content:space-between;align-items:center;height:70px}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.4rem Sora,sans-serif;color:#fff}
+.btn{display:inline-block;border:0;border-radius:99px;background:var(--blue);color:#fff;font:700 1rem Manrope,sans-serif;padding:14px 28px;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--blue2)}
+.btn.ghost{background:transparent;border:1px solid var(--line)}
+header .btn{padding:9px 20px;font-size:.9rem}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;min-height:calc(100vh - 70px);padding-top:56px;padding-bottom:56px}
+.hero p{font-size:1.18rem;max-width:540px;margin:24px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.gears{width:100%;max-width:430px;justify-self:center;filter:drop-shadow(0 30px 40px rgba(12,53,221,.5))}
+.gears g{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+.gears g:nth-child(2){animation-direction:reverse;animation-duration:17s}
+.gears g:nth-child(3){animation-duration:12s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rows{margin-top:40px;display:grid;gap:12px}
+.row{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;padding:20px 26px;border:1px solid var(--line);border-radius:20px;background:rgba(150,130,255,.07)}
+.row b{font:700 1.25rem Sora,sans-serif;color:var(--pink)}
+small{display:block;font-size:.82rem;margin-top:16px;opacity:.75}
+table{width:100%;border-collapse:collapse;margin-top:36px}
+th,td{text-align:left;padding:16px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Sora,sans-serif;color:#fff}
+td:last-child,th:last-child{background:rgba(12,53,221,.2);color:#fff}
+.hub{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:48px}
+.ring{position:relative;aspect-ratio:1;max-width:500px;width:100%;margin:auto}
+.ring::before{content:"";position:absolute;inset:9%;border:2px dashed var(--line);border-radius:50%}
+.core{position:absolute;inset:30%;border-radius:50%;display:grid;place-content:center;text-align:center;padding:12px;background:radial-gradient(circle at 35% 30%,var(--blue2),var(--blue) 45%,var(--navy));color:#fff;font:700 1rem/1.35 Sora,sans-serif;box-shadow:0 0 70px rgba(12,53,221,.6)}
+.node{position:absolute;width:18%;aspect-ratio:1;margin:-9%;border-radius:50%;border:1px solid var(--line);background:#100c30;color:#fff;font:700 1.15rem Sora,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.node[aria-pressed=true]{background:var(--lilac);color:var(--bg);transform:scale(1.18)}
+.detail{min-height:300px}
+.detail h3{font-size:clamp(1.5rem,3vw,2.1rem)}
+.detail ul{margin:16px 0 28px 20px}
+.detail li{margin-bottom:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:40px;list-style-position:inside}
+.steps li{border-top:3px solid var(--blue);padding-top:18px}
+.steps li::marker{font:800 1.3rem Sora,sans-serif;color:var(--lilac)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+form{display:grid;gap:14px}
+label{font-weight:700;font-size:.9rem;color:#fff;display:grid;gap:6px}
+input,select{width:100%;background:#0d0a26;border:1px solid var(--line);border-radius:12px;padding:14px;color:#fff;font:inherit}
+#status{min-height:1.6em;color:var(--pink)}
+footer{border-top:1px solid var(--line);padding:30px 0;font-size:.9rem}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:860px){
+.hero,.hub,.contact,.steps{grid-template-columns:1fr}
+.gears{max-width:280px;order:-1}
+.row{grid-template-columns:1fr;gap:4px}
+section{padding:70px 0}
+th,td{padding:12px 7px;font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ═ FUTURISTA ═ */
+body{background:radial-gradient(60% 40% at 90% 10%,#1b1675 0,transparent 70%),radial-gradient(50% 35% at 0 45%,#3b1670 0,transparent 70%),radial-gradient(60% 40% at 80% 80%,#0a2596 0,transparent 70%),var(--bg);background-attachment:fixed}
+.dark{background:linear-gradient(115deg,rgba(3,2,8,.5),rgba(20,16,74,.55))}
+main,footer{position:relative;z-index:1}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#glow{position:fixed;left:0;top:0;width:600px;height:600px;margin:-300px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(110,90,255,.22),transparent 65%);transform:translate(-999px,0)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:20;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--lilac),var(--pink));box-shadow:0 0 16px var(--lilac)}
+h1,h2{background:linear-gradient(100deg,var(--cream),var(--pink),var(--lilac),#8ea6ff,var(--cream));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:-250% 0}}
+.dark:first-child{position:relative;overflow:hidden}
+.dark:first-child::before{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:330px;background:linear-gradient(rgba(110,120,255,.45) 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,rgba(110,120,255,.45) 1px,transparent 1px) 0 0/60px 60px;transform:perspective(400px) rotateX(63deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000);animation:floor 2.5s linear infinite}
+@keyframes floor{to{background-position:0 60px,0 60px}}
+.hero{position:relative}
+.stage{position:relative;width:100%;aspect-ratio:1;max-width:520px;margin:auto}
+.stage canvas{width:100%;height:100%}
+.hud{position:absolute;padding:12px 18px;border-radius:16px;border:1px solid rgba(200,190,255,.35);background:rgba(20,16,74,.55);backdrop-filter:blur(12px);color:#fff;font:700 .85rem Sora,sans-serif;box-shadow:0 20px 50px rgba(12,53,221,.45),inset 0 1px rgba(255,255,255,.2);animation:bob 6s ease-in-out infinite}
+.hud::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px;background:var(--lilac);box-shadow:0 0 12px 3px var(--lilac)}
+@keyframes bob{50%{translate:0 -14px}}
+.btn{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,var(--blue),#7b3ff2,#d06be8,var(--blue));background-size:300% 100%;animation:flow 6s linear infinite;box-shadow:0 0 30px rgba(123,63,242,.6),inset 0 1px rgba(255,255,255,.35);transition:box-shadow .3s,scale .2s,translate .2s}
+.btn::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);transition:left .7s;z-index:-1}
+.btn:hover{background-color:transparent;scale:1.05;box-shadow:0 0 55px rgba(183,124,247,.95)}
+.btn:hover::after{left:130%}.btn:active{scale:.97}
+.btn.ghost{background:rgba(120,100,255,.1);box-shadow:inset 0 0 0 1px var(--line)}
+.wave{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#fff;pointer-events:none;animation:wave .7s ease-out forwards}
+@keyframes wave{from{opacity:.7}to{opacity:0;transform:scale(18)}}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+.card{position:relative;border:1px solid transparent!important;border-radius:22px;background:linear-gradient(150deg,rgba(30,24,90,.9),rgba(8,6,24,.92)) padding-box,conic-gradient(from var(--a),#2a2460,#4a6bff,#b77cf7,#ffd9f4,#2a2460 45%,#2a2460) border-box!important;animation:angle 6s linear infinite;box-shadow:0 30px 60px -30px rgba(90,70,255,.8);transition:opacity .8s,translate .8s,transform .2s}
+@keyframes angle{to{--a:360deg}}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--x,-300px) var(--y,-300px),rgba(183,124,247,.25),transparent 65%)}
+.steps{list-style-position:inside}.steps li{padding:28px}
+#form,.detail{padding:30px}
+.rv{opacity:0;translate:0 45px}.rv.in{opacity:1;translate:0 0}
+table.rv{transition:opacity .8s,translate .8s}
+td:last-child,th:last-child{background:linear-gradient(90deg,rgba(12,53,221,.45),rgba(123,63,242,.3));box-shadow:inset 1px 0 var(--lilac),inset -1px 0 var(--lilac)}
+tr{transition:background .2s}tr:hover{background:rgba(150,130,255,.12)}
+.ring::after{content:"";position:absolute;inset:9%;border-radius:50%;background:conic-gradient(transparent 55%,#4a6bff,#b77cf7,#ffd9f4);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 0);animation:turn 5s linear infinite;pointer-events:none}
+@keyframes turn{to{rotate:360deg}}
+.node{z-index:2;box-shadow:0 0 20px rgba(74,107,255,.6)}
+.node[aria-pressed=true]{background:linear-gradient(135deg,var(--pink),var(--lilac));box-shadow:0 0 40px var(--lilac)}
+.core{animation:core 3s ease-in-out infinite}
+@keyframes core{50%{box-shadow:0 0 120px rgba(183,124,247,.85)}}
+input:focus,select:focus{outline:0;border-color:var(--lilac);box-shadow:0 0 0 4px rgba(183,124,247,.2),0 0 30px rgba(183,124,247,.35)}
+.tape{overflow:hidden;white-space:nowrap;padding:18px 0;border-block:1px solid var(--line);background:linear-gradient(90deg,#0c35dd55,#7b3ff255,#0c35dd55);font:800 1.4rem Sora,sans-serif;color:#fff}
+.tape div{display:inline-block;animation:tape 30s linear infinite}
+@keyframes tape{to{transform:translateX(-50%)}}
+@media(max-width:860px){.stage{max-width:380px}.hud{font-size:.7rem;padding:8px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}.rv{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+
+<div id="bar"></div><canvas id="sky" aria-hidden="true"></canvas><div id="glow"></div>
+<header><div class="w">
+  <a href="#" class="logo">
+    <svg width="38" height="34" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 1 39 35H1Z" fill="#0c35dd"/><path d="M15 29V17m0 4c2-6 11-6 11 1v7" fill="none" stroke="#fff" stroke-width="3"/></svg>
+    deta
+  </a>
+  <a class="btn" href="#contato">Pedir diagnóstico</a>
+</div></header>
+
+<main>
+<div class="dark"><div class="w hero">
+  <div>
+    <h1>O novo marketing vai além do conteúdo.</h1>
+    <p>A Deta une estratégia de marca, IA, automação e dados em um só ciclo, para o teu marketing trabalhar pelas tuas vendas e não só pelo teu feed.</p>
+    <div class="acts">
+      <a class="btn" href="#contato">Pedir diagnóstico</a>
+      <a class="btn ghost" href="#polos">Conhecer os 8 polos</a>
+    </div>
+  </div>
+  <div class="stage" aria-hidden="true"><canvas id="orb"></canvas>
+<span class="hud" style="top:8%;left:0">Estratégia</span><span class="hud" style="top:22%;right:0;animation-delay:-2s">IA e automação</span><span class="hud" style="bottom:14%;left:4%;animation-delay:-4s">Dados e performance</span></div>
+</div></div>
+
+<div class="tape" aria-hidden="true"><div>Inteligência ✦ Posicionamento ✦ Planejamento ✦ Conteúdo ✦ Postagem ✦ Promoções ✦ Oportunidades ✦ Dados ✦ Inteligência ✦ Posicionamento ✦ Planejamento ✦ Conteúdo ✦ Postagem ✦ Promoções ✦ Oportunidades ✦ Dados ✦ </div></div>
+<section><div class="w">
+  <h2>Crescer vai custar mais caro.</h2>
+  <p>Com a economia apertada, cada real investido em marketing precisa mostrar para onde foi e o que trouxe de volta.</p>
+  <div class="rows">
+    <div class="row"><b>PIB 2027: 0,60%</b><span>Projeção de crescimento da economia.</span></div>
+    <div class="row"><b>IPCA 2027: 5,38%</b><span>Inflação projetada, acima da meta de 3%.</span></div>
+    <div class="row"><b>Selic: 13,75% ao ano</b><span>Taxa definida em 9/12/2026.</span></div>
+  </div>
+  <small>Fonte: Boletim Focus (Banco Central), 21/12/2026. PIB e IPCA são projeções de mercado.</small>
+</div></section>
+
+<section class="dark"><div class="w">
+  <h2>Usar IA já não é diferencial. Integrar é.</h2>
+  <p>Postar com frequência é só uma parte. A Deta é marketing como serviço com software por dentro.</p>
+  <table>
+    <tr><th>Na prática</th><th>Modelo tradicional</th><th>Deta</th></tr>
+    <tr><td>Ponto de partida</td><td>Calendário de posts</td><td>Dores, demanda, concorrentes e economia</td></tr>
+    <tr><td>Operação</td><td>Tarefas manuais e ferramentas soltas</td><td>Automação e IA conectadas</td></tr>
+    <tr><td>Informação</td><td>Espalhada em planilhas e conversas</td><td>Um banco de dados por cliente</td></tr>
+    <tr><td>Resultado</td><td>Relatório no fim do mês</td><td>Dados que ajustam o próximo passo</td></tr>
+  </table>
+</div></section>
+
+<section id="polos"><div class="w">
+  <h2>Oito polos, um só ciclo.</h2>
+  <p>O que um polo aprende, os outros usam. Toca em um número para ver o que acontece em cada etapa.</p>
+  <div class="hub">
+    <div class="ring" id="ring"><div class="core">Banco de dados<br>do teu negócio</div></div>
+    <div class="detail" aria-live="polite">
+      <h3 id="title"></h3><ul id="list"></ul>
+      <button class="btn ghost" id="next" type="button">Ver próximo polo</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="w">
+  <h2>Como começamos</h2>
+  <ol class="steps">
+    <li><h3>Diagnóstico</h3>Entendemos teu negócio, teu público, teus gargalos e quanto faz sentido investir agora.</li>
+    <li><h3>Estratégia e base</h3>Definimos posicionamento, metas e indicadores, e organizamos tudo no teu banco de dados.</li>
+    <li><h3>Ciclo em operação</h3>Conteúdo, campanhas e automações entram no ar. Os resultados orientam os ajustes.</li>
+  </ol>
+</div></section>
+
+<section id="contato"><div class="w contact">
+  <div>
+    <h2>O que está travando o teu crescimento?</h2>
+    <p>Conta o básico. A mensagem é copiada e o Direct da Deta abre para tu colar e enviar.</p>
+  </div>
+  <form id="form">
+    <label>Teu nome<input name="nome" required autocomplete="name"></label>
+    <label>Negócio ou Instagram<input name="negocio" required placeholder="@teunegocio"></label>
+    <label>Maior gargalo hoje<select name="gargalo" required>
+      <option value="">Escolhe uma opção</option>
+      <option>Posto, mas não vendo</option>
+      <option>Falta estratégia e posicionamento</option>
+      <option>Processos manuais demais</option>
+      <option>Não sei medir o retorno</option>
+      <option>Orçamento de marketing apertado</option>
+    </select></label>
+    <button class="btn">Enviar pelo Direct</button>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <span>© 2026 Deta. Gestão inteligente de marketing.</span>
+  <a href="https://instagram.com/deta.mkt" target="_blank" rel="noopener">@deta.mkt</a>
+</div></footer>
+
+<script>
+// Para receber pelo WhatsApp, coloque o número com DDI e DDD. Ex.: '5551999999999'
+const WHATSAPP = '';
+
+const P = [
+['Inteligência de mercado',['Monitoramos concorrentes e conteúdos','Mapeamos dores, tendências e necessidades do público','Analisamos demanda e contexto econômico']],
+['Posicionamento',['Metodologias de branding','Análise de cases e referências','Proposta de valor, diferenciação e comunicação']],
+['Planejamento',['Objetivos, metas e indicadores','Campanhas e calendário editorial','Canais, tarefas, cronograma e orçamento']],
+['Conteúdo direcionado',['Pautas, briefings, roteiros e legendas','Peças alinhadas ao público e ao posicionamento','Adaptação e reaproveitamento de materiais']],
+['Postagem',['Agendamento e publicação','Distribuição em vários canais','Registro e acompanhamento']],
+['Atração e promoções',['Campanhas, ofertas e incentivos','Captação de visitantes e potenciais clientes','Rastreamento de onde cada um veio']],
+['Oportunidades dinâmicas',['Novas oportunidades de mercado','Tendências e movimentos dos concorrentes','Sugestões de campanhas, ofertas e ações']],
+['Dados e performance',['Alcance, engajamento, tráfego e conversões','Análise de conteúdos, campanhas e canais','Aprendizados que alimentam os outros sete polos']]
+];
+const ring = document.getElementById('ring');
+let cur = 0;
+const nodes = P.map(([name], i) => {
+  const b = document.createElement('button'), a = i * Math.PI / 4 - Math.PI / 2;
+  b.type = 'button'; b.className = 'node'; b.textContent = i + 1;
+  b.setAttribute('aria-label', name);
+  b.style.left = 50 + 41 * Math.cos(a) + '%';
+  b.style.top = 50 + 41 * Math.sin(a) + '%';
+  b.onclick = () => show(i);
+  ring.appendChild(b);
+  return b;
+});
+function show(i) {
+  cur = i;
+  nodes.forEach((n, j) => n.setAttribute('aria-pressed', i === j));
+  document.getElementById('title').textContent = (i + 1) + '. ' + P[i][0];
+  document.getElementById('list').innerHTML = P[i][1].map(t => '<li>' + t + '</li>').join('');
+}
+document.getElementById('next').onclick = () => show((cur + 1) % P.length);
+show(0);
+
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target), status = document.getElementById('status');
+  const msg = `Oi, Deta! Sou ${d.get('nome')}, do negócio ${d.get('negocio')}. Meu maior gargalo hoje: ${d.get('gargalo')}. Quero um diagnóstico.`;
+  const url = WHATSAPP ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : 'https://ig.me/m/deta.mkt';
+  if (!WHATSAPP && navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+  window.open(url, '_blank', 'noopener');
+  status.innerHTML = '';
+  status.append(WHATSAPP ? 'Envia a mensagem no WhatsApp. ' : 'Cola no Direct e envia: "' + msg + '" ');
+  const a = document.createElement('a');
+  a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abrir conversa';
+  a.style.textDecoration = 'underline';
+  status.append(a);
+});
+</script>
+
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches, fine=matchMedia('(pointer:fine)').matches;
+const $=q=>document.querySelectorAll(q);
+let mx=-999,my=-999;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(fine)glow.style.transform=`translate(${mx}px,${my}px)`},{passive:true});
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`,{passive:true});
+
+// Constelação de fundo, reage ao cursor
+const s=sky.getContext('2d');let W,H,D;
+const size=()=>{W=sky.width=innerWidth;H=sky.height=innerHeight;D=Array.from({length:Math.min(90,W/14)},()=>({x:Math.random()*W,y:Math.random()*H,u:(Math.random()-.5)*.35,v:(Math.random()-.5)*.35}))};
+addEventListener('resize',size);size();
+const line=(c,a,b,col)=>{c.strokeStyle=col;c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke()};
+
+// Esfera 3D com anéis orbitais
+const o=orb.getContext('2d');orb.width=orb.height=900;
+const N=170,P=Array.from({length:N},(_,i)=>{const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[r*Math.cos(a),y,r*Math.sin(a)]}),L=[];
+P.forEach((p,i)=>P.forEach((q,j)=>{if(j>i&&Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])<.34)L.push([i,j])}));
+function frame(t){
+ s.clearRect(0,0,W,H);
+ D.forEach((p,i)=>{p.x=(p.x+p.u+W)%W;p.y=(p.y+p.v+H)%H;s.fillStyle='#a99cff';s.fillRect(p.x,p.y,2,2);
+  for(let j=i+1;j<D.length;j++){const d=Math.hypot(p.x-D[j].x,p.y-D[j].y);if(d<110)line(s,p,D[j],`rgba(130,120,255,${.25*(1-d/110)})`)}
+  const m=Math.hypot(p.x-mx,p.y-my);if(m<180)line(s,p,{x:mx,y:my},`rgba(255,190,240,${.6*(1-m/180)})`)});
+ const a=t*.00022,tilt=.35+(fine&&my>0?(my/H-.5)*.6:0);
+ const rot=([x,y,z],r=290)=>{const X=x*Math.cos(a)+z*Math.sin(a),Z=z*Math.cos(a)-x*Math.sin(a),Y=y*Math.cos(tilt)-Z*Math.sin(tilt),V=y*Math.sin(tilt)+Z*Math.cos(tilt),k=3/(3-V);return{x:450+X*r*k,y:450+Y*r*k,z:(V+1)/2}};
+ o.clearRect(0,0,900,900);
+ const g=o.createRadialGradient(450,450,0,450,450,420);g.addColorStop(0,'rgba(90,70,255,.55)');g.addColorStop(1,'rgba(90,70,255,0)');o.fillStyle=g;o.fillRect(0,0,900,900);
+ const Q=P.map(p=>rot(p));
+ L.forEach(([i,j])=>line(o,Q[i],Q[j],`rgba(140,150,255,${.05+Q[i].z*.4})`));
+ Q.forEach((q,i)=>{o.fillStyle=i%4?`rgba(150,170,255,${.2+q.z*.8})`:`rgba(255,200,242,${.3+q.z*.7})`;o.beginPath();o.arc(q.x,q.y,1.5+q.z*3.5,0,7);o.fill()});
+ [0,1,2].forEach(n=>{for(let i=0;i<90;i++){const b=i/90*6.283+t*.0006*(n+1),p=rot([Math.cos(b),Math.sin(b)*(n-1)*.55,Math.sin(b)],345+n*12);o.fillStyle=`hsla(${225+n*35},100%,75%,${(i%30)/30*p.z})`;o.beginPath();o.arc(p.x,p.y,(i%30)/7,0,7);o.fill()}});
+ // triângulo da Deta no núcleo
+ o.save();o.translate(450,450);o.shadowColor='#4a6bff';o.shadowBlur=60;o.fillStyle='#0c35dd';o.beginPath();o.moveTo(0,-105);o.lineTo(112,88);o.lineTo(-112,88);o.fill();
+ o.shadowBlur=0;o.strokeStyle='#fff';o.lineWidth=14;o.beginPath();o.moveTo(-28,62);o.lineTo(-28,-8);o.moveTo(-28,18);o.bezierCurveTo(-18,-14,32,-12,32,24);o.lineTo(32,62);o.stroke();o.restore();
+ if(!calm)requestAnimationFrame(frame)}
+frame(0);
+
+// Cards com borda luminosa, inclinação 3D e foco de luz
+$('.row,.steps li,#form,.detail').forEach(el=>{el.classList.add('card');
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  el.style.setProperty('--x',x+'px');el.style.setProperty('--y',y+'px');
+  if(fine&&!calm)el.style.transform=`perspective(900px) rotateY(${(x/r.width-.5)*6}deg) rotateX(${(.5-y/r.height)*6}deg)`});
+ el.addEventListener('pointerleave',()=>el.style.transform='')});
+
+// Botões magnéticos com onda no clique
+$('.btn').forEach(b=>{
+ b.addEventListener('pointermove',e=>{if(!fine||calm)return;const r=b.getBoundingClientRect();b.style.translate=`${(e.clientX-r.left-r.width/2)*.18}px ${(e.clientY-r.top-r.height/2)*.3}px`});
+ b.addEventListener('pointerleave',()=>b.style.translate='');
+ b.addEventListener('pointerdown',e=>{const r=b.getBoundingClientRect(),w=document.createElement('span');w.className='wave';w.style.left=e.clientX-r.left+'px';w.style.top=e.clientY-r.top+'px';b.append(w);setTimeout(()=>w.remove(),700)})});
+
+// Entrada ao rolar
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$('section h2,.row,table,.hub,.steps li,#form').forEach(el=>{el.classList.add('rv');io.observe(el)});
+
+// Ciclo dos polos gira sozinho até a pessoa interagir
+if(!calm){const auto=setInterval(()=>show((cur+1)%P_LEN),3500),P_LEN=8;document.querySelector('.hub').addEventListener('pointerdown',()=>clearInterval(auto));document.querySelector('.hub').addEventListener('focusin',()=>clearInterval(auto))}
+})();
+</script>
+</body>
+</html>
